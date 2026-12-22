@@ -1,0 +1,132 @@
+<script>
+(function(){
+  var ENDPOINT = 'https://formspree.io/f/DEINE-ID'; // <- hier eigenen Formular-Endpunkt eintragen
+  var KEY = 'goaAnfrage', DRAFT = 'goaEntwurf';
+
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
+  function save(list){ try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }catch(e){ return false; } }
+  function days(v){ return Math.min(30, Math.max(1, parseInt(v,10) || 1)); }
+  function el(tag, props){ return Object.assign(document.createElement(tag), props || {}); }
+
+  function initCards(){
+    document.querySelectorAll('[data-goa-paket]').forEach(function(card){
+      var btn = card.querySelector('[data-goa-add]'), input = card.querySelector('input');
+      var status = card.querySelector('[role=status]');
+      btn.setAttribute('aria-label', btn.textContent.trim() + ': ' + card.dataset.name);
+      btn.addEventListener('click', function(){
+        var list = load(), id = card.dataset.goaPaket, n = days(input.value);
+        var item = list.find(function(p){ return p.id === id; });
+        input.value = n;
+        if(item) item.days = n; else list.push({id:id, name:card.dataset.name, days:n});
+        status.textContent = save(list)
+          ? card.dataset.name + ' (' + n + (n === 1 ? ' Tag' : ' Tage') + ') ist in deiner Anfrage' + (item ? ' und wurde aktualisiert.' : '.')
+          : 'Speichern nicht möglich. Bitte nenne uns das Paket in deiner Nachricht im Anfrageformular.';
+      });
+    });
+  }
+
+  function initForm(){
+    var form = document.getElementById('goa-form');
+    if(!form) return;
+    var box = document.getElementById('goa-pakete'), status = document.getElementById('goa-status');
+    var summary = document.getElementById('goa-summe');
+    form.noValidate = true;
+
+    function render(){
+      var list = load();
+      box.textContent = '';
+      if(!list.length){ box.append(el('p',{textContent:'Noch kein Paket ausgewählt. Du kannst uns auch ohne Paket schreiben.'})); return; }
+      var ul = el('ul');
+      list.forEach(function(p){
+        var li = el('li',{className:'feld'}), id = 'goa-tage-' + p.id;
+        var input = el('input',{type:'number', id:id, min:1, max:30, value:p.days});
+        var del = el('button',{type:'button', className:'zweit', textContent:'Entfernen'});
+        del.append(' (' + p.name + ')');
+        input.addEventListener('change', function(){
+          p.days = days(input.value); input.value = p.days; save(list);
+        });
+        del.addEventListener('click', function(){
+          save(list.filter(function(x){ return x.id !== p.id; }));
+          render();
+          status.textContent = p.name + ' wurde aus deiner Anfrage entfernt.';
+          document.getElementById('goa-pakete-titel').focus();
+        });
+        li.append(el('label',{htmlFor:id, textContent:p.name + ': Anzahl Tage (1 bis 30)'}), input, ' ', del);
+        ul.append(li);
+      });
+      box.append(ul);
+    }
+
+    // Eingaben merken, falls man noch ein Paket ergänzen geht
+    var fields = form.querySelectorAll('[data-merken]');
+    try{
+      var draft = JSON.parse(sessionStorage.getItem(DRAFT)) || {};
+      fields.forEach(function(f){ if(draft[f.name]) f.value = draft[f.name]; });
+    }catch(e){}
+    form.addEventListener('input', function(){
+      var d = {};
+      fields.forEach(function(f){ d[f.name] = f.value; });
+      try{ sessionStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){}
+    });
+
+    var rules = {
+      vorname: 'Bitte gib deinen Vornamen ein.',
+      nachname: 'Bitte gib deinen Nachnamen ein.',
+      email: 'Bitte gib eine E-Mail-Adresse ein, z. B. max.mustermann@mail.de.',
+      agb: 'Bitte stimme den AGB zu.'
+    };
+    function validate(){
+      var errors = [];
+      Object.keys(rules).forEach(function(name){
+        var f = form.elements[name], msg = document.getElementById('goa-' + name + '-fehler');
+        var ok = f.type === 'checkbox' ? f.checked : f.value.trim() !== '' && f.validity.valid;
+        f.setAttribute('aria-invalid', !ok);
+        msg.textContent = ok ? '' : 'Fehler: ' + rules[name];
+        if(!ok) errors.push({f:f, text:rules[name]});
+      });
+      summary.textContent = '';
+      summary.hidden = !errors.length;
+      if(errors.length){
+        var ul = el('ul');
+        errors.forEach(function(err){
+          var a = el('a',{href:'#' + err.f.id, textContent:err.text});
+          a.addEventListener('click', function(ev){ ev.preventDefault(); err.f.focus(); });
+          var li = el('li'); li.append(a); ul.append(li);
+        });
+        summary.append(el('h3',{textContent:'Bitte prüfe deine Angaben (' + errors.length + ')'}), ul);
+        summary.focus();
+      }
+      return !errors.length;
+    }
+
+    var sending = false;
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if(sending || !validate()) return;
+      var data = new FormData(form);
+      data.append('pakete', load().map(function(p){ return p.name + ': ' + p.days + ' Tag(e)'; }).join('; ') || 'kein Paket');
+      sending = true;
+      status.textContent = 'Deine Anfrage wird gesendet …';
+      fetch(ENDPOINT, {method:'POST', body:data, headers:{Accept:'application/json'}})
+        .then(function(r){
+          if(!r.ok) throw new Error();
+          try{ localStorage.removeItem(KEY); sessionStorage.removeItem(DRAFT); }catch(e){}
+          form.hidden = true;
+          var done = document.getElementById('goa-danke');
+          done.hidden = false; status.textContent = ''; done.focus();
+        })
+        .catch(function(){
+          status.textContent = 'Senden fehlgeschlagen. Deine Eingaben sind noch da. Bitte versuche es erneut.';
+        })
+        .finally(function(){ sending = false; });
+    });
+
+    window.addEventListener('storage', render);
+    window.addEventListener('pageshow', render);
+    render();
+  }
+
+  function init(){ initCards(); initForm(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
