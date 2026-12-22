@@ -1,0 +1,58 @@
+<!-- Code-Block auf der Formularseite (URL: /anfrage-formular) -->
+<div class="goa" lang="de">
+  <form id="goa-form" aria-label="Safari-Anfrage">
+    <div id="goa-summe" class="summe" tabindex="-1" hidden></div>
+    <h2 id="goa-pakete-titel" tabindex="-1">Deine ausgewählten Pakete</h2>
+    <div id="goa-pakete"></div>
+    <p><a href="/anfrage">Weitere Pakete hinzufügen</a></p>
+    <h2>Deine Kontaktdaten</h2>
+    <div class="feld">
+      <label for="goa-vorname">Vorname (Pflichtfeld)</label>
+      <input id="goa-vorname" name="vorname" type="text" data-merken required aria-describedby="goa-vorname-fehler" autocomplete="given-name">
+      <span class="fehler" id="goa-vorname-fehler"></span>
+    </div>
+    <div class="feld">
+      <label for="goa-nachname">Nachname (Pflichtfeld)</label>
+      <input id="goa-nachname" name="nachname" type="text" data-merken required aria-describedby="goa-nachname-fehler" autocomplete="family-name">
+      <span class="fehler" id="goa-nachname-fehler"></span>
+    </div>
+    <div class="feld">
+      <label for="goa-email">E-Mail, z. B. max.mustermann@mail.de (Pflichtfeld)</label>
+      <input id="goa-email" name="email" type="email" data-merken required aria-describedby="goa-email-fehler" autocomplete="email">
+      <span class="fehler" id="goa-email-fehler"></span>
+    </div>
+    <div class="feld">
+      <label for="goa-telefon">Telefon (optional)</label>
+      <input id="goa-telefon" name="telefon" type="tel" data-merken autocomplete="tel">
+    </div>
+    <div class="feld">
+      <label for="goa-reisezeitraum">Gewünschter Reisezeitraum, z. B. August 2027 (optional)</label>
+      <input id="goa-reisezeitraum" name="reisezeitraum" type="text" data-merken>
+    </div>
+    <div class="feld">
+      <label for="goa-personen">Anzahl Reisende (optional)</label>
+      <input id="goa-personen" name="personen" type="number" data-merken min="1" max="50">
+    </div>
+    <div class="feld">
+      <label for="goa-nachricht">Nachricht und Wünsche (optional)</label>
+      <textarea id="goa-nachricht" name="nachricht" rows="5" data-merken></textarea>
+    </div>
+    <div class="feld">
+      <p><a href="/agb">Allgemeine Geschäftsbedingungen lesen</a> und <a href="/datenschutz">Datenschutzerklärung lesen</a></p>
+      <label class="check" for="goa-agb">
+        <input id="goa-agb" name="agb" type="checkbox" value="ja" required aria-describedby="goa-agb-fehler">
+        <span>Ich stimme den AGB zu (Pflichtfeld)</span>
+      </label>
+      <span class="fehler" id="goa-agb-fehler"></span>
+    </div>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+    <p>Mit dem Absenden bittest du uns, dich zu kontaktieren und dir ein kostenloses Angebot zu schicken.</p>
+    <button type="submit">Anfrage absenden</button>
+  </form>
+  <p id="goa-status" role="status"></p>
+  <div id="goa-danke" tabindex="-1" hidden>
+    <h2>Danke, deine Anfrage ist angekommen</h2>
+    <p>Wir melden uns bei dir mit einem kostenlosen Angebot.</p>
+  </div>
+  <noscript><p>Für dieses Formular wird JavaScript benötigt.</p></noscript>
+</div>
