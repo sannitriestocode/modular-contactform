@@ -1,0 +1,104 @@
+<!-- Paket-Karte: Style und HTML für den Code-Block auf der Auswahlseite.
+     Weitere Pakete: nur das <div> kopieren (ohne <style>) und
+     data-goa-paket, data-name, ids, Bild und Texte anpassen. -->
+<style>
+.goa-karte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+  line-height: 1.5;
+  text-align: left;
+  background: #B9A590;
+  border-radius: 10px;
+}
+.goa-karte :is(h2, p, li, label) { color: #1f1f1f; }
+.goa-karte h2 { margin-top: 0; }
+.goa-karte :is(.goa-bild, .goa-text) { flex: 1 1 min(100%, 18rem); min-width: 0; }
+.goa-karte img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.goa-karte label { display: block; font-weight: 600; }
+.goa-karte input {
+  box-sizing: border-box;
+  width: 8rem;
+  min-height: 44px;
+  padding: .6rem;
+  font: inherit;
+  font-size: max(16px, 1em);
+  color: #1f1f1f;
+  background: #fff;
+  border: 2px solid #3d3d3d;
+  border-radius: 4px;
+}
+.goa-karte .goa-aktionen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .75rem;
+  margin-top: 2rem;
+}
+.goa-karte [role="status"] { margin: .75rem 0 0; }
+
+/* Beide Buttons. !important verhindert, dass das Theme sie überschreibt. */
+.goa-karte .goa-aktionen > * {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: .6rem 1.25rem !important;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid #36302A !important;
+  border-radius: 10px !important;
+}
+.goa-karte .goa-aktionen > button { color: #B9A590 !important; background: #36302A !important; }
+.goa-karte .goa-aktionen > a { color: #36302A !important; background: #EAE3DA !important; }
+.goa-karte .goa-aktionen > :hover { text-decoration: underline !important; }
+
+/* Deutlicher Rahmen bei Tastaturbedienung */
+.goa-karte :is(input, button, a):focus-visible {
+  outline: 4px solid #000 !important;
+  outline-offset: 3px !important;
+}
+.goa-karte :is(input, button, a) { scroll-margin: 8rem 0 6rem; }
+
+@media (max-width: 767px) {
+  .goa-karte .goa-aktionen { align-items: stretch; }
+}
+</style>
+<div class="goa-karte" lang="de" data-goa-paket="chobe" data-name="Chobe Nationalpark">
+  <div class="goa-bild">
+    <img src="https://images.squarespace-cdn.com/content/v1/6318962264475814777b6172/1767920800148-25462TQX2TZ7FTLBM90S/imgg-demo-RnnoU7wO.png?format=1000w"
+         alt="BITTE ERSETZEN: kurze Beschreibung, was auf dem Foto zu sehen ist">
+  </div>
+  <div class="goa-text">
+    <h2>Chobe Nationalpark</h2>
+    <p>Der Chobe Nationalpark ist einer der artenreichsten Parks Afrikas.</p>
+    <ul>
+      <li>Mit teils über 50.000 Elefanten beherbergt der Park eine der größten Elefantenpopulationen des Kontinents</li>
+      <li>Bei einer Bootsfahrt lassen sich Elefanten, Büffel, Flusspferde und Krokodile beobachten</li>
+      <li>Die Natur ist außergewöhnlich unterschiedlich: Im Norden des Parks liegen dichte Wälder und Savanne, im Süden eher Überschwemmungsflächen und Feuchtgebiete</li>
+    </ul>
+    <p id="chobe-hinweis">Du möchtest mehrere Tage im Chobe Nationalpark verbringen? Wähle die Anzahl der Tage und wir planen deinen Trip nach deinen Wünschen.</p>
+    <div class="goa-feld">
+      <label for="chobe-tage">Anzahl Tage (1 bis 30)</label>
+      <input id="chobe-tage" type="number" min="1" max="30" value="1" aria-describedby="chobe-hinweis">
+    </div>
+    <div class="goa-aktionen">
+      <button type="button" data-goa-add>Zur Anfrage hinzufügen</button>
+      <a class="goa-zweit" href="/anfrage-formular">Zum Anfrageformular</a>
+    </div>
+    <p role="status"></p>
+  </div>
+</div>
