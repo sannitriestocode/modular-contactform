@@ -383,8 +383,26 @@
   function checkDays(input) {
     var v = Number(input.value), ok = Number.isInteger(v) && v >= 1 && v <= 30;
     input.setAttribute('aria-invalid', !ok);
-    input.nextElementSibling.textContent = ok ? '' : 'Fehler: Gib eine ganze Zahl von 1 bis 30 ein, z. B. 3.';
+    document.getElementById(input.id + '-f').textContent = ok ? '' : 'Fehler: Gib eine ganze Zahl von 1 bis 30 ein, z. B. 3.';
     return ok;
+  }
+ 
+  function stepper(input, name) {
+    var group = el('div', { className: 'goa-stepper' });
+    function button(step, sign, word) {
+      var b = el('button', { type: 'button', textContent: sign });
+      b.setAttribute('aria-label', name + ': einen Tag ' + word);
+      b.addEventListener('click', function () {
+        var old = parseInt(input.value, 10) || 1;
+        var n = Math.min(30, Math.max(1, old + step));
+        input.value = n;
+        if (n !== old) input.dispatchEvent(new Event('change', { bubbles: true }));
+        else $('.status').textContent = n === 1 ? 'Mindestens 1 Tag.' : 'Höchstens 30 Tage.';
+      });
+      return b;
+    }
+    group.append(button(-1, '−', 'weniger'), input, button(1, '+', 'mehr'));
+    return group;
   }
  
   function render() {
@@ -399,17 +417,20 @@
       error.setAttribute('aria-live', 'polite');
       input.setAttribute('aria-describedby', error.id);
       input.addEventListener('change', function () {
+        $('.status').textContent = '';
         if (!checkDays(input)) return;
         p.days = Number(input.value);
         save(list);
+        $('.status').textContent = p.name + ': ' + p.days + (p.days === 1 ? ' Tag' : ' Tage') + ' übernommen.';
       });
+      del.setAttribute('aria-label', 'Entfernen: ' + p.name + ' aus deiner Anfrage, du bleibst auf dieser Seite');
       del.addEventListener('click', function () {
         save(list.filter(function (x) { return x.id !== p.id; }));
         render();
         $('.status').textContent = p.name + ' wurde entfernt.';
         $('#g-pakete-titel').focus();
       });
-      row.append(el('label', { htmlFor: input.id, textContent: p.name + ': Anzahl Tage (1 bis 30)' }), input, error, del);
+      row.append(el('label', { htmlFor: input.id, textContent: p.name + ': Anzahl Tage (1 bis 30)' }), stepper(input, p.name), error, del);
       box.append(row);
     });
   }
@@ -486,6 +507,7 @@
     var summary = $('.summe'), list = el('ul', {}), count = 0;
     function add(field, text) {
       var a = el('a', { href: '#' + field.id, textContent: text });
+      a.setAttribute('aria-label', text + ' Springt zum Feld auf dieser Seite.');
       a.addEventListener('click', function (ev) { ev.preventDefault(); field.focus(); });
       var li = el('li', {}); li.append(a); list.append(li);
       count++;
