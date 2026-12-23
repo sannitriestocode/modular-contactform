@@ -1,4 +1,4 @@
-<!-- Paket-Karte: Style und HTML für den Code-Block auf der Auswahlseite.
+<!-- Paket-Auswahl: Style und HTML für den Code-Block auf der Auswahlseite.
      Weitere Pakete: nur das <div> kopieren (ohne <style>) und
      data-goa-paket, data-name, ids, Bild und Texte anpassen. -->
 <style>
@@ -76,11 +76,18 @@
 @media (max-width: 767px) {
   .goa-karte .goa-aktionen { align-items: stretch; }
 }
+
+.goa-karte input[aria-invalid="true"] { border: 3px solid #6b0000; }
+.goa-karte .goa-stepper { display: flex; gap: .5rem; align-items: center; margin: .25rem 0; }
+.goa-karte .goa-stepper input { width: 5rem; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.goa-karte .goa-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.goa-karte .goa-stepper button { flex: none; width: 44px; height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #36302A !important; background: #EAE3DA !important; border: 2px solid #36302A !important; border-radius: 10px; }
 </style>
+
 <div class="goa-karte" lang="de" data-goa-paket="chobe" data-name="Chobe Nationalpark">
   <div class="goa-bild">
     <img src="https://images.squarespace-cdn.com/content/v1/6318962264475814777b6172/1767920800148-25462TQX2TZ7FTLBM90S/imgg-demo-RnnoU7wO.png?format=1000w"
-         alt="BITTE ERSETZEN: kurze Beschreibung, was auf dem Foto zu sehen ist">
+         alt="">
   </div>
   <div class="goa-text">
     <h2>Chobe Nationalpark</h2>
@@ -93,12 +100,70 @@
     <p id="chobe-hinweis">Du möchtest mehrere Tage im Chobe Nationalpark verbringen? Wähle die Anzahl der Tage und wir planen deinen Trip nach deinen Wünschen.</p>
     <div class="goa-feld">
       <label for="chobe-tage">Anzahl Tage (1 bis 30)</label>
-      <input id="chobe-tage" type="number" min="1" max="30" value="1" aria-describedby="chobe-hinweis">
+           <div class="goa-stepper">
+        <button type="button" data-goa-step="-1" aria-label="Chobe Nationalpark: einen Tag weniger">−</button>
+        <input id="chobe-tage" type="number" min="1" max="30" value="1" aria-describedby="chobe-hinweis">
+        <button type="button" data-goa-step="1" aria-label="Chobe Nationalpark: einen Tag mehr">+</button>
+      </div>
     </div>
     <div class="goa-aktionen">
-      <button type="button" data-goa-add>Zur Anfrage hinzufügen</button>
-      <a class="goa-zweit" href="/anfrage-formular">Zum Anfrageformular</a>
+      <button type="button" data-goa-add aria-label="Zur Anfrage hinzufügen: Chobe Nationalpark, du bleibst auf dieser Seite">Zur Anfrage hinzufügen</button>
+      <a class="goa-zweit" href="/anfrage-formular" aria-label="Zum Anfrageformular: öffnet die Formular-Seite im selben Tab">Zum Anfrageformular</a>
     </div>
     <p role="status"></p>
   </div>
 </div>
+
+
+<script>
+(function () {
+  if (window.goaKarten) return;
+  window.goaKarten = true;
+  document.addEventListener('click', function (ev) {
+    var step = ev.target.closest('[data-goa-step]');
+    var card = step && step.closest('[data-goa-paket]');
+    if (!card) return;
+    var input = card.querySelector('input');
+    var old = parseInt(input.value, 10) || 1;
+    var n = Math.min(30, Math.max(1, old + Number(step.dataset.goaStep)));
+    input.value = n;
+    if (n === old) {
+      input.setAttribute('aria-invalid', 'false');
+      card.querySelector('[role=status]').textContent = n === 1 ? 'Mindestens 1 Tag.' : 'Höchstens 30 Tage.';
+    } else {
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+  document.addEventListener('change', function (ev) {
+    var card = ev.target.closest('[data-goa-paket]');
+    if (!card || ev.target.type !== 'number') return;
+    var n = Number(ev.target.value), ok = Number.isInteger(n) && n >= 1 && n <= 30;
+    ev.target.setAttribute('aria-invalid', !ok);
+    card.querySelector('[role=status]').textContent = ok
+      ? card.dataset.name + ': ' + n + (n === 1 ? ' Tag' : ' Tage') + ' gewählt. Zum Übernehmen „Zur Anfrage hinzufügen“ betätigen.'
+      : 'Fehler: Gib eine ganze Zahl von 1 bis 30 ein, z. B. 3.';
+  });
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('[data-goa-add]');
+    if (!btn) return;
+    var card = btn.closest('[data-goa-paket]'), input = card.querySelector('input');
+    var id = card.dataset.goaPaket, name = card.dataset.name;
+    var n = Number(input.value), ok = Number.isInteger(n) && n >= 1 && n <= 30;
+    input.setAttribute('aria-invalid', !ok);
+    if (!ok) {
+      card.querySelector('[role=status]').textContent = 'Fehler: Gib eine ganze Zahl von 1 bis 30 ein, z. B. 3.';
+      input.focus();
+      return;
+    }
+    var text = name + ' (' + n + (n === 1 ? ' Tag' : ' Tage') + ') ist in deiner Anfrage.';
+    try {
+      var list = JSON.parse(localStorage.getItem('goaAnfrage')) || [];
+      list = list.filter(function (p) { return p.id !== id; }).concat({ id: id, name: name, days: n });
+      localStorage.setItem('goaAnfrage', JSON.stringify(list));
+    } catch (e) {
+      text = 'Speichern nicht möglich. Bitte nenne uns das Paket in deiner Nachricht.';
+    }
+    card.querySelector('[role=status]').textContent = text;
+  });
+})();
+</script>
