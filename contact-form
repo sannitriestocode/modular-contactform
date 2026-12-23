@@ -21,6 +21,10 @@
 .goa-form [aria-invalid=true]{border:3px solid #6b0000!important}
 .goa-form .summe{border:3px solid #6b0000;padding:1rem;margin-bottom:1.5rem}
 .goa-form .hp{display:none}
+.goa-form .goa-stepper { display: flex; gap: .5rem; align-items: center; margin: .25rem 0; }
+.goa-form .goa-stepper input { width: 5rem; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.goa-form .goa-stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.goa-form .goa-stepper button { flex: none; width: 44px; height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; cursor: pointer; color: #36302A !important; background: #EAE3DA !important; border: 2px solid #36302A !important; border-radius: 10px; }
 </style>
 
 <!-- Code-Block auf (URL: /anfrage-formular) -->
@@ -367,7 +371,7 @@
 
 <script>
 (function () {
-  var ENDPOINT = 'HIER-DIE-WEB-APP-URL-EINTRAGEN';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx6cRNoggANG2yOTMMXTQWUO_3Tt6GE9OzCO0Hz2JiicoUIdwId0qszFVE8s9x62onj/exec';
   var KEY = 'goaAnfrage', DRAFT = 'goaEntwurf';
   var form = document.getElementById('goa-form');
   if (!form) return;
