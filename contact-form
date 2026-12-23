@@ -324,7 +324,7 @@
     <fieldset>
       <legend id="g-pakete-titel" tabindex="-1">Deine ausgewählten Safari-Pakete</legend>
       <div class="pakete"></div>
-      <p><a href="/anfrage">Weitere Pakete hinzufügen</a></p>
+      <p><a href="/anfrage" aria-label="Weitere Pakete hinzufügen: zur Auswahl-Seite, öffnet im selben Tab">Weitere Pakete hinzufügen</a></p>
     </fieldset>
  
     <div class="feld">
@@ -347,20 +347,20 @@
     </div>
  
     <div class="feld">
-      <p><a href="/agb">AGB lesen</a> · <a href="/datenschutz">Datenschutzerklärung lesen</a></p>
+      <p><a href="/agb"aria-label="AGB lesen: Seite Allgemeine Geschäftsbedingungen, öffnet im selben Tab">AGB lesen</a> · <a href="/datenschutz" aria-label="Datenschutzerklärung lesen: öffnet im selben Tab">Datenschutzerklärung lesen</a></p>
       <label class="wahl"><input type="checkbox" name="agb" value="ja" required aria-describedby="g-agb-f"> Ich stimme den AGB zu (erforderlich)</label>
       <span class="fehler" id="g-agb-f" aria-live="polite"></span>
     </div>
  
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
-    <button type="submit">Anfrage absenden</button>
+    <button type="submit" aria-label="Anfrage absenden: sendet das Formular, du bleibst auf dieser Seite">Anfrage absenden</button>
   </form>
   <p class="status" role="status"></p>
   <div class="danke" tabindex="-1" hidden>
     <h2>Danke, deine Anfrage ist angekommen.</h2>
     <p>Wir melden uns bei dir.</p>
   </div>
- <noscript><p>Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es oder schreib uns an <a href="mailto:guido@guidos-okavango-adventure.de">guido@guidos-okavango-adventure.de</a>.</p></noscript>
+ <noscript><p>Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es oder schreib uns an <a href="mailto:guido@guidos-okavango-adventure.de" aria-label="guido@guidos-okavango-adventure.de: E-Mail schreiben, öffnet dein E-Mail-Programm">guido@guidos-okavango-adventure.de</a>.</p></noscript>
 </div>
 
 
