@@ -1,0 +1,48 @@
+// Im Google-Konto guido@guidos-okavango-adventure.de einrichten (script.google.com)
+const NAME = 'Kontaktformular - Safaris';
+const MAIL = 'guido@guidos-okavango-adventure.de';
+const SPALTEN = {
+  fname: 'Vorname', lname: 'Nachname', email: 'E-Mail', land: 'Land', telefon: 'Telefon',
+  uhrzeit: 'Uhrzeit (MEZ)', pakete: 'Pakete',
+  reisezeitraum: 'Reisezeitraum', personen: 'Anzahl Reisende', nachricht: 'Nachricht', agb: 'AGB'
+};
+
+// Einmal manuell ausführen: legt das Spreadsheet an
+function einrichten() {
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('ID')) return;
+  const ss = SpreadsheetApp.create(NAME);
+  ss.getSheets()[0].appendRow(['Eingang', ...Object.values(SPALTEN)]);
+  props.setProperty('ID', ss.getId());
+  MailApp.getRemainingDailyQuota(); // fragt die Mail-Berechtigung mit ab
+}
+
+function doPost(e) {
+  const p = e.parameter;
+  if (p.website) return antwort(true); // Spamschutz
+  if (!p.fname || !p.lname || !p.email || !p.reisezeitraum || p.agb !== 'ja') return antwort(false);
+
+  // Apostroph verhindert, dass Eingaben als Formel ausgeführt werden
+  const werte = Object.keys(SPALTEN).map(k => p[k] ? "'" + p[k].slice(0, 5000) : '');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const id = PropertiesService.getScriptProperties().getProperty('ID');
+    SpreadsheetApp.openById(id).getSheets()[0].appendRow([new Date(), ...werte]);
+  } finally {
+    lock.releaseLock();
+  }
+
+  const text = Object.entries(SPALTEN).map(([k, titel]) => titel + ': ' + (p[k] || '-')).join('\n');
+  try {
+    MailApp.sendEmail(MAIL, 'Neue Safari-Anfrage', text, { replyTo: p.email });
+  } catch (err) {
+    console.error(err); // Die Anfrage steht trotzdem im Spreadsheet
+  }
+  return antwort(true);
+}
+
+function antwort(ok) {
+  return ContentService.createTextOutput(JSON.stringify({ ok: ok }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
