@@ -1,58 +1,539 @@
-<!-- Code-Block auf der Formularseite (URL: /anfrage-formular) -->
-<div class="goa" lang="de">
+<style>
+.goa-form{background:#B9A590;color:#1f1f1f;padding:1.25rem;border-radius:10px;line-height:1.5;text-align:left}
+.goa-form :is(h2,p,label,legend,li,a,span){color:#1f1f1f}
+.goa-form a{text-decoration:underline}
+.goa-form fieldset{border:0;margin:0 0 1.5rem;padding:0;min-width:0}
+.goa-form legend,.goa-form label{display:block;font-weight:600;padding:0}
+.goa-form .feld{margin:0 0 1.5rem}
+.goa-form .reihe{display:flex;flex-wrap:wrap;gap:1rem}
+.goa-form .reihe>*{flex:1 1 min(100%,14rem);min-width:0}
+.goa-form .hinweis{display:block;margin:.25rem 0;font-size:.95em}
+.goa-form :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;min-height:44px;padding:.6rem;font:inherit;font-size:max(16px,1em);color:#1f1f1f;background:#fff;border:2px solid #36302A;border-radius:6px}
+.goa-form .wahl{display:flex;gap:.75rem;align-items:center;min-height:44px;font-weight:400}
+.goa-form input[type=checkbox]{flex:none;width:24px;height:24px;accent-color:#36302A}
+.goa-form button{min-height:44px;padding:.6rem 1.25rem;font:inherit;font-weight:600;cursor:pointer;color:#B9A590!important;background:#36302A!important;border:2px solid #36302A!important;border-radius:10px!important}
+.goa-form button.zweit{color:#36302A!important;background:#EAE3DA!important}
+.goa-form button:hover{text-decoration:underline}
+.goa-form :focus-visible{outline:4px solid #000!important;outline-offset:3px!important}
+.goa-form :is(input,select,textarea,button,a,[tabindex]){scroll-margin:8rem 0 6rem}
+.goa-form .fehler,.goa-form .summe a{color:#6b0000;font-weight:600}
+.goa-form .fehler{display:block}
+.goa-form [aria-invalid=true]{border:3px solid #6b0000!important}
+.goa-form .summe{border:3px solid #6b0000;padding:1rem;margin-bottom:1.5rem}
+.goa-form .hp{display:none}
+</style>
+
+<!-- Code-Block auf (URL: /anfrage-formular) -->
+<div class="goa-form" lang="de">
   <form id="goa-form" aria-label="Safari-Anfrage">
-    <div id="goa-summe" class="summe" tabindex="-1" hidden></div>
-    <h2 id="goa-pakete-titel" tabindex="-1">Deine ausgewählten Pakete</h2>
-    <div id="goa-pakete"></div>
-    <p><a href="/anfrage">Weitere Pakete hinzufügen</a></p>
+    <div class="summe" tabindex="-1" hidden></div>
+    
     <h2>Deine Kontaktdaten</h2>
+    
+    <fieldset>
+      <legend>Name</legend>
+      <div class="reihe feld">
+        <div>
+          <label for="g-fname">Vorname (erforderlich)</label>
+          <input id="g-fname" name="fname" autocomplete="given-name" required aria-describedby="g-fname-f">
+          <span class="fehler" id="g-fname-f" aria-live="polite"></span>
+        </div>
+        <div>
+          <label for="g-lname">Nachname (erforderlich)</label>
+          <input id="g-lname" name="lname" autocomplete="family-name" required aria-describedby="g-lname-f">
+          <span class="fehler" id="g-lname-f" aria-live="polite"></span>
+        </div>
+      </div>
+    </fieldset>
+ 
     <div class="feld">
-      <label for="goa-vorname">Vorname (Pflichtfeld)</label>
-      <input id="goa-vorname" name="vorname" type="text" data-merken required aria-describedby="goa-vorname-fehler" autocomplete="given-name">
-      <span class="fehler" id="goa-vorname-fehler"></span>
+      <label for="g-email">E-Mail (erforderlich)</label>
+      <span class="hinweis" id="g-email-h">Bitte prüfe deine E-Mail-Adresse sorgfältig, damit wir dich auf jeden Fall erreichen können. Beispiel: max.muster@mail.de</span>
+      <input id="g-email" name="email" type="email" autocomplete="email" required aria-describedby="g-email-h g-email-f">
+      <span class="fehler" id="g-email-f" aria-live="polite"></span>
     </div>
+ 
+    <fieldset aria-describedby="g-tel-h">
+      <legend>Telefon</legend>
+      <p class="hinweis" id="g-tel-h">Du wünschst dir lieber eine telefonische Beratung? Gib hier deine Telefonnummer an und füge im Feld darunter deine gewünschte Rückrufzeit an.</p>
+      <div class="reihe feld">
+        <div>
+          <label for="g-land">Land</label>
+          <select id="g-land" name="land" autocomplete="tel-country-code">
+            <option value="Afghanistan +93">Afghanistan (+93)</option>
+            <option value="Ägypten +20">Ägypten (+20)</option>
+            <option value="Ålandinseln +358">Ålandinseln (+358)</option>
+            <option value="Albanien +355">Albanien (+355)</option>
+            <option value="Algerien +213">Algerien (+213)</option>
+            <option value="Amerikanisch-Samoa +1">Amerikanisch-Samoa (+1)</option>
+            <option value="Amerikanische Jungferninseln +1">Amerikanische Jungferninseln (+1)</option>
+            <option value="Andorra +376">Andorra (+376)</option>
+            <option value="Angola +244">Angola (+244)</option>
+            <option value="Anguilla +1">Anguilla (+1)</option>
+            <option value="Antigua und Barbuda +1">Antigua und Barbuda (+1)</option>
+            <option value="Äquatorialguinea +240">Äquatorialguinea (+240)</option>
+            <option value="Argentinien +54">Argentinien (+54)</option>
+            <option value="Armenien +374">Armenien (+374)</option>
+            <option value="Aruba +297">Aruba (+297)</option>
+            <option value="Ascension +247">Ascension (+247)</option>
+            <option value="Aserbaidschan +994">Aserbaidschan (+994)</option>
+            <option value="Äthiopien +251">Äthiopien (+251)</option>
+            <option value="Australien +61">Australien (+61)</option>
+            <option value="Bahamas +1">Bahamas (+1)</option>
+            <option value="Bahrain +973">Bahrain (+973)</option>
+            <option value="Bangladesch +880">Bangladesch (+880)</option>
+            <option value="Barbados +1">Barbados (+1)</option>
+            <option value="Belarus +375">Belarus (+375)</option>
+            <option value="Belgien +32">Belgien (+32)</option>
+            <option value="Belize +501">Belize (+501)</option>
+            <option value="Benin +229">Benin (+229)</option>
+            <option value="Bermuda +1">Bermuda (+1)</option>
+            <option value="Bhutan +975">Bhutan (+975)</option>
+            <option value="Bolivien +591">Bolivien (+591)</option>
+            <option value="Bosnien und Herzegowina +387">Bosnien und Herzegowina (+387)</option>
+            <option value="Botsuana +267">Botsuana (+267)</option>
+            <option value="Brasilien +55">Brasilien (+55)</option>
+            <option value="Britische Jungferninseln +1">Britische Jungferninseln (+1)</option>
+            <option value="Britisches Territorium im Indischen Ozean +246">Britisches Territorium im Indischen Ozean (+246)</option>
+            <option value="Brunei Darussalam +673">Brunei Darussalam (+673)</option>
+            <option value="Bulgarien +359">Bulgarien (+359)</option>
+            <option value="Burkina Faso +226">Burkina Faso (+226)</option>
+            <option value="Cabo Verde +238">Cabo Verde (+238)</option>
+            <option value="Chile +56">Chile (+56)</option>
+            <option value="China +86">China (+86)</option>
+            <option value="Cookinseln +682">Cookinseln (+682)</option>
+            <option value="Costa Rica +506">Costa Rica (+506)</option>
+            <option value="Côte d’Ivoire +225">Côte d’Ivoire (+225)</option>
+            <option value="Curaçao +599">Curaçao (+599)</option>
+            <option value="Dänemark +45">Dänemark (+45)</option>
+            <option value="Deutschland +49" selected>Deutschland (+49)</option>
+            <option value="Dominica +1">Dominica (+1)</option>
+            <option value="Dominikanische Republik +1">Dominikanische Republik (+1)</option>
+            <option value="Dschibuti +253">Dschibuti (+253)</option>
+            <option value="Ecuador +593">Ecuador (+593)</option>
+            <option value="El Salvador +503">El Salvador (+503)</option>
+            <option value="Eritrea +291">Eritrea (+291)</option>
+            <option value="Estland +372">Estland (+372)</option>
+            <option value="Eswatini +268">Eswatini (+268)</option>
+            <option value="Falklandinseln +500">Falklandinseln (+500)</option>
+            <option value="Färöer +298">Färöer (+298)</option>
+            <option value="Fidschi +679">Fidschi (+679)</option>
+            <option value="Finnland +358">Finnland (+358)</option>
+            <option value="Frankreich +33">Frankreich (+33)</option>
+            <option value="Französisch-Guayana +594">Französisch-Guayana (+594)</option>
+            <option value="Französisch-Polynesien +689">Französisch-Polynesien (+689)</option>
+            <option value="Gabun +241">Gabun (+241)</option>
+            <option value="Gambia +220">Gambia (+220)</option>
+            <option value="Georgien +995">Georgien (+995)</option>
+            <option value="Ghana +233">Ghana (+233)</option>
+            <option value="Gibraltar +350">Gibraltar (+350)</option>
+            <option value="Grenada +1">Grenada (+1)</option>
+            <option value="Griechenland +30">Griechenland (+30)</option>
+            <option value="Grönland +299">Grönland (+299)</option>
+            <option value="Guadeloupe +590">Guadeloupe (+590)</option>
+            <option value="Guam +1">Guam (+1)</option>
+            <option value="Guatemala +502">Guatemala (+502)</option>
+            <option value="Guernsey +44">Guernsey (+44)</option>
+            <option value="Guinea +224">Guinea (+224)</option>
+            <option value="Guinea-Bissau +245">Guinea-Bissau (+245)</option>
+            <option value="Guyana +592">Guyana (+592)</option>
+            <option value="Haiti +509">Haiti (+509)</option>
+            <option value="Honduras +504">Honduras (+504)</option>
+            <option value="Indien +91">Indien (+91)</option>
+            <option value="Indonesien +62">Indonesien (+62)</option>
+            <option value="Irak +964">Irak (+964)</option>
+            <option value="Iran +98">Iran (+98)</option>
+            <option value="Irland +353">Irland (+353)</option>
+            <option value="Island +354">Island (+354)</option>
+            <option value="Isle of Man +44">Isle of Man (+44)</option>
+            <option value="Israel +972">Israel (+972)</option>
+            <option value="Italien +39">Italien (+39)</option>
+            <option value="Jamaika +1">Jamaika (+1)</option>
+            <option value="Japan +81">Japan (+81)</option>
+            <option value="Jemen +967">Jemen (+967)</option>
+            <option value="Jersey +44">Jersey (+44)</option>
+            <option value="Jordanien +962">Jordanien (+962)</option>
+            <option value="Kaimaninseln +1">Kaimaninseln (+1)</option>
+            <option value="Kambodscha +855">Kambodscha (+855)</option>
+            <option value="Kamerun +237">Kamerun (+237)</option>
+            <option value="Kanada +1">Kanada (+1)</option>
+            <option value="Karibische Niederlande +599">Karibische Niederlande (+599)</option>
+            <option value="Kasachstan +7">Kasachstan (+7)</option>
+            <option value="Katar +974">Katar (+974)</option>
+            <option value="Kenia +254">Kenia (+254)</option>
+            <option value="Kirgisistan +996">Kirgisistan (+996)</option>
+            <option value="Kiribati +686">Kiribati (+686)</option>
+            <option value="Kokosinseln +61">Kokosinseln (+61)</option>
+            <option value="Kolumbien +57">Kolumbien (+57)</option>
+            <option value="Komoren +269">Komoren (+269)</option>
+            <option value="Kongo-Brazzaville +242">Kongo-Brazzaville (+242)</option>
+            <option value="Kongo-Kinshasa +243">Kongo-Kinshasa (+243)</option>
+            <option value="Kosovo +383">Kosovo (+383)</option>
+            <option value="Kroatien +385">Kroatien (+385)</option>
+            <option value="Kuba +53">Kuba (+53)</option>
+            <option value="Kuwait +965">Kuwait (+965)</option>
+            <option value="Laos +856">Laos (+856)</option>
+            <option value="Lesotho +266">Lesotho (+266)</option>
+            <option value="Lettland +371">Lettland (+371)</option>
+            <option value="Libanon +961">Libanon (+961)</option>
+            <option value="Liberia +231">Liberia (+231)</option>
+            <option value="Libyen +218">Libyen (+218)</option>
+            <option value="Liechtenstein +423">Liechtenstein (+423)</option>
+            <option value="Litauen +370">Litauen (+370)</option>
+            <option value="Luxemburg +352">Luxemburg (+352)</option>
+            <option value="Madagaskar +261">Madagaskar (+261)</option>
+            <option value="Malawi +265">Malawi (+265)</option>
+            <option value="Malaysia +60">Malaysia (+60)</option>
+            <option value="Malediven +960">Malediven (+960)</option>
+            <option value="Mali +223">Mali (+223)</option>
+            <option value="Malta +356">Malta (+356)</option>
+            <option value="Marokko +212">Marokko (+212)</option>
+            <option value="Marshallinseln +692">Marshallinseln (+692)</option>
+            <option value="Martinique +596">Martinique (+596)</option>
+            <option value="Mauretanien +222">Mauretanien (+222)</option>
+            <option value="Mauritius +230">Mauritius (+230)</option>
+            <option value="Mayotte +262">Mayotte (+262)</option>
+            <option value="Mexiko +52">Mexiko (+52)</option>
+            <option value="Mikronesien +691">Mikronesien (+691)</option>
+            <option value="Monaco +377">Monaco (+377)</option>
+            <option value="Mongolei +976">Mongolei (+976)</option>
+            <option value="Montenegro +382">Montenegro (+382)</option>
+            <option value="Montserrat +1">Montserrat (+1)</option>
+            <option value="Mosambik +258">Mosambik (+258)</option>
+            <option value="Myanmar +95">Myanmar (+95)</option>
+            <option value="Namibia +264">Namibia (+264)</option>
+            <option value="Nauru +674">Nauru (+674)</option>
+            <option value="Nepal +977">Nepal (+977)</option>
+            <option value="Neukaledonien +687">Neukaledonien (+687)</option>
+            <option value="Neuseeland +64">Neuseeland (+64)</option>
+            <option value="Nicaragua +505">Nicaragua (+505)</option>
+            <option value="Niederlande +31">Niederlande (+31)</option>
+            <option value="Niger +227">Niger (+227)</option>
+            <option value="Nigeria +234">Nigeria (+234)</option>
+            <option value="Niue +683">Niue (+683)</option>
+            <option value="Nordkorea +850">Nordkorea (+850)</option>
+            <option value="Nördliche Marianen +1">Nördliche Marianen (+1)</option>
+            <option value="Nordmazedonien +389">Nordmazedonien (+389)</option>
+            <option value="Norfolkinsel +672">Norfolkinsel (+672)</option>
+            <option value="Norwegen +47">Norwegen (+47)</option>
+            <option value="Oman +968">Oman (+968)</option>
+            <option value="Österreich +43">Österreich (+43)</option>
+            <option value="Pakistan +92">Pakistan (+92)</option>
+            <option value="Palästinensische Autonomiegebiete +970">Palästinensische Autonomiegebiete (+970)</option>
+            <option value="Palau +680">Palau (+680)</option>
+            <option value="Panama +507">Panama (+507)</option>
+            <option value="Papua-Neuguinea +675">Papua-Neuguinea (+675)</option>
+            <option value="Paraguay +595">Paraguay (+595)</option>
+            <option value="Peru +51">Peru (+51)</option>
+            <option value="Philippinen +63">Philippinen (+63)</option>
+            <option value="Polen +48">Polen (+48)</option>
+            <option value="Portugal +351">Portugal (+351)</option>
+            <option value="Puerto Rico +1">Puerto Rico (+1)</option>
+            <option value="Republik Moldau +373">Republik Moldau (+373)</option>
+            <option value="Réunion +262">Réunion (+262)</option>
+            <option value="Ruanda +250">Ruanda (+250)</option>
+            <option value="Rumänien +40">Rumänien (+40)</option>
+            <option value="Russland +7">Russland (+7)</option>
+            <option value="Salomonen +677">Salomonen (+677)</option>
+            <option value="Sambia +260">Sambia (+260)</option>
+            <option value="Samoa +685">Samoa (+685)</option>
+            <option value="San Marino +378">San Marino (+378)</option>
+            <option value="São Tomé und Príncipe +239">São Tomé und Príncipe (+239)</option>
+            <option value="Saudi-Arabien +966">Saudi-Arabien (+966)</option>
+            <option value="Schweden +46">Schweden (+46)</option>
+            <option value="Schweiz +41">Schweiz (+41)</option>
+            <option value="Senegal +221">Senegal (+221)</option>
+            <option value="Serbien +381">Serbien (+381)</option>
+            <option value="Seychellen +248">Seychellen (+248)</option>
+            <option value="Sierra Leone +232">Sierra Leone (+232)</option>
+            <option value="Simbabwe +263">Simbabwe (+263)</option>
+            <option value="Singapur +65">Singapur (+65)</option>
+            <option value="Sint Maarten +1">Sint Maarten (+1)</option>
+            <option value="Slowakei +421">Slowakei (+421)</option>
+            <option value="Slowenien +386">Slowenien (+386)</option>
+            <option value="Somalia +252">Somalia (+252)</option>
+            <option value="Sonderverwaltungsregion Hongkong +852">Sonderverwaltungsregion Hongkong (+852)</option>
+            <option value="Sonderverwaltungsregion Macau +853">Sonderverwaltungsregion Macau (+853)</option>
+            <option value="Spanien +34">Spanien (+34)</option>
+            <option value="Spitzbergen und Jan Mayen +47">Spitzbergen und Jan Mayen (+47)</option>
+            <option value="Sri Lanka +94">Sri Lanka (+94)</option>
+            <option value="St. Barthélemy +590">St. Barthélemy (+590)</option>
+            <option value="St. Helena +290">St. Helena (+290)</option>
+            <option value="St. Kitts und Nevis +1">St. Kitts und Nevis (+1)</option>
+            <option value="St. Lucia +1">St. Lucia (+1)</option>
+            <option value="St. Martin +590">St. Martin (+590)</option>
+            <option value="St. Pierre und Miquelon +508">St. Pierre und Miquelon (+508)</option>
+            <option value="St. Vincent und die Grenadinen +1">St. Vincent und die Grenadinen (+1)</option>
+            <option value="Südafrika +27">Südafrika (+27)</option>
+            <option value="Sudan +249">Sudan (+249)</option>
+            <option value="Südkorea +82">Südkorea (+82)</option>
+            <option value="Südsudan +211">Südsudan (+211)</option>
+            <option value="Suriname +597">Suriname (+597)</option>
+            <option value="Syrien +963">Syrien (+963)</option>
+            <option value="Tadschikistan +992">Tadschikistan (+992)</option>
+            <option value="Taiwan +886">Taiwan (+886)</option>
+            <option value="Tansania +255">Tansania (+255)</option>
+            <option value="Thailand +66">Thailand (+66)</option>
+            <option value="Timor-Leste +670">Timor-Leste (+670)</option>
+            <option value="Togo +228">Togo (+228)</option>
+            <option value="Tokelau +690">Tokelau (+690)</option>
+            <option value="Tonga +676">Tonga (+676)</option>
+            <option value="Trinidad und Tobago +1">Trinidad und Tobago (+1)</option>
+            <option value="Tristan da Cunha +290">Tristan da Cunha (+290)</option>
+            <option value="Tschad +235">Tschad (+235)</option>
+            <option value="Tschechien +420">Tschechien (+420)</option>
+            <option value="Tunesien +216">Tunesien (+216)</option>
+            <option value="Türkei +90">Türkei (+90)</option>
+            <option value="Turkmenistan +993">Turkmenistan (+993)</option>
+            <option value="Turks- und Caicosinseln +1">Turks- und Caicosinseln (+1)</option>
+            <option value="Tuvalu +688">Tuvalu (+688)</option>
+            <option value="Uganda +256">Uganda (+256)</option>
+            <option value="Ukraine +380">Ukraine (+380)</option>
+            <option value="Ungarn +36">Ungarn (+36)</option>
+            <option value="Uruguay +598">Uruguay (+598)</option>
+            <option value="Usbekistan +998">Usbekistan (+998)</option>
+            <option value="Vanuatu +678">Vanuatu (+678)</option>
+            <option value="Vatikanstadt +39">Vatikanstadt (+39)</option>
+            <option value="Venezuela +58">Venezuela (+58)</option>
+            <option value="Vereinigte Arabische Emirate +971">Vereinigte Arabische Emirate (+971)</option>
+            <option value="Vereinigte Staaten +1">Vereinigte Staaten (+1)</option>
+            <option value="Vereinigtes Königreich +44">Vereinigtes Königreich (+44)</option>
+            <option value="Vietnam +84">Vietnam (+84)</option>
+            <option value="Wallis und Futuna +681">Wallis und Futuna (+681)</option>
+            <option value="Weihnachtsinsel +61">Weihnachtsinsel (+61)</option>
+            <option value="Westsahara +212">Westsahara (+212)</option>
+            <option value="Zentralafrikanische Republik +236">Zentralafrikanische Republik (+236)</option>
+            <option value="Zypern +357">Zypern (+357)</option>
+          </select>
+        </div>
+        <div>
+          <label for="g-tel">Nummer</label>
+          <input id="g-tel" name="telefon" type="tel" autocomplete="tel-national" aria-describedby="g-tel-h g-telefon-f">
+          <span class="fehler" id="g-telefon-f" aria-live="polite"></span>
+        </div>
+      </div>
+    </fieldset>
+ 
     <div class="feld">
-      <label for="goa-nachname">Nachname (Pflichtfeld)</label>
-      <input id="goa-nachname" name="nachname" type="text" data-merken required aria-describedby="goa-nachname-fehler" autocomplete="family-name">
-      <span class="fehler" id="goa-nachname-fehler"></span>
+      <label for="g-zeit">Uhrzeit</label>
+      <span class="hinweis" id="g-zeit-h">Gib uns hier deine gewünschte Uhrzeit an, wenn wir dich telefonisch kontaktieren sollen (Mitteleuropäische Zeit).</span>
+      <input id="g-zeit" name="uhrzeit" type="time" aria-describedby="g-zeit-h g-uhrzeit-f">
+      <span class="fehler" id="g-uhrzeit-f" aria-live="polite"></span>
     </div>
+ 
+    <fieldset>
+      <legend id="g-pakete-titel" tabindex="-1">Deine ausgewählten Safari-Pakete</legend>
+      <div class="pakete"></div>
+      <p><a href="/anfrage">Weitere Pakete hinzufügen</a></p>
+    </fieldset>
+ 
     <div class="feld">
-      <label for="goa-email">E-Mail, z. B. max.mustermann@mail.de (Pflichtfeld)</label>
-      <input id="goa-email" name="email" type="email" data-merken required aria-describedby="goa-email-fehler" autocomplete="email">
-      <span class="fehler" id="goa-email-fehler"></span>
+      <label for="g-zeitraum">Reisezeitraum (erforderlich)</label>
+      <span class="hinweis" id="g-zeitraum-h">Zum Beispiel: August 2027, etwa zwei Wochen</span>
+      <input id="g-zeitraum" name="reisezeitraum" required aria-describedby="g-zeitraum-h g-reisezeitraum-f">
+      <span class="fehler" id="g-reisezeitraum-f" aria-live="polite"></span>
     </div>
+ 
     <div class="feld">
-      <label for="goa-telefon">Telefon (optional)</label>
-      <input id="goa-telefon" name="telefon" type="tel" data-merken autocomplete="tel">
+      <label for="g-personen">Anzahl der Reisenden</label>
+      <input id="g-personen" name="personen" type="number" min="1" max="20" aria-describedby="g-personen-f">
+      <span class="fehler" id="g-personen-f" aria-live="polite"></span>
     </div>
+ 
     <div class="feld">
-      <label for="goa-reisezeitraum">Gewünschter Reisezeitraum, z. B. August 2027 (optional)</label>
-      <input id="goa-reisezeitraum" name="reisezeitraum" type="text" data-merken>
+      <label for="g-text">Deine Nachricht</label>
+      <span class="hinweis" id="g-text-h">Du hast ganz besondere Wünsche? Teile uns hier mit, was du unbedingt auf deiner mobilen Camping-Safari in Botswana sehen möchtest.</span>
+      <textarea id="g-text" name="nachricht" rows="5" maxlength="5000" aria-describedby="g-text-h"></textarea>
     </div>
+ 
     <div class="feld">
-      <label for="goa-personen">Anzahl Reisende (optional)</label>
-      <input id="goa-personen" name="personen" type="number" data-merken min="1" max="50">
+      <p><a href="/agb">AGB lesen</a> · <a href="/datenschutz">Datenschutzerklärung lesen</a></p>
+      <label class="wahl"><input type="checkbox" name="agb" value="ja" required aria-describedby="g-agb-f"> Ich stimme den AGB zu (erforderlich)</label>
+      <span class="fehler" id="g-agb-f" aria-live="polite"></span>
     </div>
-    <div class="feld">
-      <label for="goa-nachricht">Nachricht und Wünsche (optional)</label>
-      <textarea id="goa-nachricht" name="nachricht" rows="5" data-merken></textarea>
-    </div>
-    <div class="feld">
-      <p><a href="/agb">Allgemeine Geschäftsbedingungen lesen</a> und <a href="/datenschutz">Datenschutzerklärung lesen</a></p>
-      <label class="check" for="goa-agb">
-        <input id="goa-agb" name="agb" type="checkbox" value="ja" required aria-describedby="goa-agb-fehler">
-        <span>Ich stimme den AGB zu (Pflichtfeld)</span>
-      </label>
-      <span class="fehler" id="goa-agb-fehler"></span>
-    </div>
-    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-    <p>Mit dem Absenden bittest du uns, dich zu kontaktieren und dir ein kostenloses Angebot zu schicken.</p>
+ 
+    <input class="hp" name="website" tabindex="-1" autocomplete="off">
     <button type="submit">Anfrage absenden</button>
   </form>
-  <p id="goa-status" role="status"></p>
-  <div id="goa-danke" tabindex="-1" hidden>
-    <h2>Danke, deine Anfrage ist angekommen</h2>
-    <p>Wir melden uns bei dir mit einem kostenlosen Angebot.</p>
+  <p class="status" role="status"></p>
+  <div class="danke" tabindex="-1" hidden>
+    <h2>Danke, deine Anfrage ist angekommen.</h2>
+    <p>Wir melden uns bei dir.</p>
   </div>
-  <noscript><p>Für dieses Formular wird JavaScript benötigt.</p></noscript>
+ <noscript><p>Für dieses Formular wird JavaScript benötigt. Bitte aktiviere es oder schreib uns an <a href="mailto:guido@guidos-okavango-adventure.de">guido@guidos-okavango-adventure.de</a>.</p></noscript>
 </div>
+
+
+
+<script>
+(function () {
+  var ENDPOINT = 'HIER-DIE-WEB-APP-URL-EINTRAGEN';
+  var KEY = 'goaAnfrage', DRAFT = 'goaEntwurf';
+  var form = document.getElementById('goa-form');
+  if (!form) return;
+  var root = form.parentElement;
+  function $(s) { return root.querySelector(s); }
+  function el(tag, props) { return Object.assign(document.createElement(tag), props); }
+  function load(store, key, fallback) {
+    try { return JSON.parse(store().getItem(key)) || fallback; } catch (e) { return fallback; }
+  }
+  function local() { return localStorage; }
+  function session() { return sessionStorage; }
+  function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function checkDays(input) {
+    var v = Number(input.value), ok = Number.isInteger(v) && v >= 1 && v <= 30;
+    input.setAttribute('aria-invalid', !ok);
+    input.nextElementSibling.textContent = ok ? '' : 'Fehler: Gib eine ganze Zahl von 1 bis 30 ein, z. B. 3.';
+    return ok;
+  }
+ 
+  function render() {
+    var list = load(local, KEY, []), box = $('.pakete');
+    box.textContent = '';
+    if (!list.length) box.append(el('p', { textContent: 'Noch kein Paket ausgewählt.' }));
+    list.forEach(function (p) {
+      var row = el('div', { className: 'feld' });
+      var input = el('input', { type: 'number', id: 'g-tage-' + p.id, min: 1, max: 30, value: p.days });
+      var del = el('button', { type: 'button', className: 'zweit', textContent: 'Entfernen: ' + p.name });
+      var error = el('span', { className: 'fehler', id: input.id + '-f' });
+      error.setAttribute('aria-live', 'polite');
+      input.setAttribute('aria-describedby', error.id);
+      input.addEventListener('change', function () {
+        if (!checkDays(input)) return;
+        p.days = Number(input.value);
+        save(list);
+      });
+      del.addEventListener('click', function () {
+        save(list.filter(function (x) { return x.id !== p.id; }));
+        render();
+        $('.status').textContent = p.name + ' wurde entfernt.';
+        $('#g-pakete-titel').focus();
+      });
+      row.append(el('label', { htmlFor: input.id, textContent: p.name + ': Anzahl Tage (1 bis 30)' }), input, error, del);
+      box.append(row);
+    });
+  }
+ 
+  // Eingaben merken, falls noch ein Paket ergänzt wird
+  var draft = load(session, DRAFT, null);
+  var fields = Array.from(form.querySelectorAll('[name]:not(.hp):not([name=agb])'));
+  if (draft) fields.forEach(function (f) {
+    if (f.type === 'checkbox') f.checked = !!draft[f.name + f.value];
+    else if (draft[f.name] !== undefined) f.value = draft[f.name];
+  });
+  form.addEventListener('input', function () {
+    var d = {};
+    fields.forEach(function (f) {
+      if (f.type === 'checkbox') d[f.name + f.value] = f.checked; else d[f.name] = f.value;
+    });
+    try { sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {}
+  });
+ 
+  // Jede Regel liefert '' (gültig) oder einen Hinweis, wie der Fehler behoben wird
+  function nameRule(label, akk) {
+    return function (v) {
+      if (!v) return 'Bitte gib deinen ' + akk + ' ein.';
+      return /\p{L}/u.test(v) ? '' : 'Der ' + label + ' enthält keine Buchstaben. Bitte gib ihn mit Buchstaben ein.';
+    };
+  }
+  var rules = {
+    fname: nameRule('Vorname', 'Vornamen'),
+    lname: nameRule('Nachname', 'Nachnamen'),
+    email: function (v) {
+      if (!v) return 'Bitte gib deine E-Mail-Adresse ein, z. B. max.muster@mail.de.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Die E-Mail-Adresse ist ungültig. Prüfe das @-Zeichen und die Endung, z. B. max.muster@mail.de.';
+    },
+    telefon: function (v) {
+      var digits = v.replace(/\D/g, '').length;
+      if (!v || (/^[\d\s()\/-]+$/.test(v) && digits >= 5 && digits <= 15)) return '';
+      return 'Die Telefonnummer ist ungültig. Gib 5 bis 15 Ziffern ohne Ländervorwahl ein, z. B. 170 1234567.';
+    },
+    uhrzeit: function (v, f) {
+      return f.validity.badInput ? 'Die Uhrzeit ist unvollständig. Gib Stunden und Minuten an, z. B. 14:30.' : '';
+    },
+    reisezeitraum: function (v) {
+      return v.length >= 3 ? '' : 'Bitte gib deinen Reisezeitraum an, z. B. August 2027.';
+    },
+    personen: function (v, f) {
+      var n = Number(v);
+      if (!f.validity.badInput && (!v || (Number.isInteger(n) && n >= 1 && n <= 50))) return '';
+      return 'Die Anzahl der Reisenden ist ungültig. Gib eine ganze Zahl von 1 bis 50 ein, z. B. 2.';
+    },
+    agb: function (v, f) {
+      return f.checked ? '' : 'Bitte setze das Häkchen, um den AGB zuzustimmen.';
+    }
+  };
+ 
+  function check(name) {
+    var f = form.elements[name], text = rules[name](f.value.trim(), f);
+    f.setAttribute('aria-invalid', !!text);
+    $('#g-' + name + '-f').textContent = text ? 'Fehler: ' + text : '';
+    return text;
+  }
+ 
+  // Nach dem Verlassen eines Feldes prüfen; korrigierte Fehler sofort ausblenden
+  form.addEventListener('change', function (ev) {
+    var f = ev.target;
+    if (!rules[f.name]) return;
+    if (f.value.trim() || f.validity.badInput || f.getAttribute('aria-invalid') === 'true') check(f.name);
+  });
+  form.addEventListener('input', function (ev) {
+    var f = ev.target;
+    if (rules[f.name] && f.getAttribute('aria-invalid') === 'true') check(f.name);
+  });
+ 
+  function validate() {
+    var summary = $('.summe'), list = el('ul', {}), count = 0;
+    function add(field, text) {
+      var a = el('a', { href: '#' + field.id, textContent: text });
+      a.addEventListener('click', function (ev) { ev.preventDefault(); field.focus(); });
+      var li = el('li', {}); li.append(a); list.append(li);
+      count++;
+    }
+    root.querySelectorAll('.pakete input').forEach(function (input) {
+      if (!checkDays(input)) add(input, input.labels[0].textContent + ': Gib eine ganze Zahl von 1 bis 30 ein.');
+    });
+    Object.keys(rules).forEach(function (name) {
+      var text = check(name);
+      if (text) add(form.elements[name], text);
+    });
+    summary.textContent = '';
+    summary.hidden = !count;
+    if (count) {
+      summary.append(el('h2', { textContent: 'Bitte korrigiere deine Angaben (Fehler: ' + count + ')' }), list);
+      summary.focus();
+    }
+    return !count;
+  }
+ 
+  var sending = false;
+  form.noValidate = true;
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending || !validate()) return;
+    var data = new URLSearchParams(new FormData(form));
+    data.set('pakete', load(local, KEY, []).map(function (p) { return p.name + ': ' + p.days + ' Tag(e)'; }).join('; '));
+    sending = true;
+    $('.status').textContent = 'Deine Anfrage wird gesendet …';
+    fetch(ENDPOINT, { method: 'POST', body: data })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error();
+        try { localStorage.removeItem(KEY); sessionStorage.removeItem(DRAFT); } catch (e) {}
+        form.hidden = true;
+        $('.status').textContent = '';
+        $('.danke').hidden = false;
+        $('.danke').focus();
+      })
+      .catch(function () {
+        $('.status').textContent = 'Senden fehlgeschlagen. Deine Eingaben sind noch da. Bitte versuche es erneut.';
+      })
+      .finally(function () { sending = false; });
+  });
+ 
+  window.addEventListener('pageshow', render);
+  render();
+  form.hidden = false;
+})();
+</script>
+ 
